@@ -1,0 +1,37 @@
+name: Verify Downloader APK
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  downloader:
+    if: github.event_name == 'workflow_dispatch' || !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify or add the fixed APK filename
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${RELEASE_TAG:-$(gh release view --json tagName --jq .tagName)}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-pilot$ ]]
+          versioned="AnaShot-${tag#v}.apk"
+          gh release download "$tag" -p "$versioned"
+          if gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq 'AnaShot.apk'; then
+            gh release download "$tag" -p AnaShot.apk
+            cmp "$versioned" AnaShot.apk
+          else
+            cp "$versioned" AnaShot.apk
+            gh release upload "$tag" AnaShot.apk
+            gh release download "$tag" -p AnaShot.apk -O uploaded.apk
+            cmp "$versioned" uploaded.apk
+          fi
+          sha256sum "$versioned" AnaShot.apk
