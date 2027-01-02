@@ -24,4 +24,4 @@ The Android package is `app.anashot.pilot`. It retains the development signing c
 
 AnaShot uses the [signed update manifest](https://github.com/Bmak7/AnaShot-Releases/releases/latest/download/app-update.json) and checks the downloaded package before opening the Android installer. The file on this repository’s main branch serves as a fallback.
 
-[Android 0.8.1 source](https://github.com/Bmak7/AnaShot/tree/378a67f9b98282e9610e7806a6317d45f2346d32) · [Release history](https://github.com/Bmak7/AnaShot-Releases/releases)
+[Android 0.9.0 source](https://github.com/Bmak7/AnaShot/tree/5d11546711ca7800ff9d6286dc548af12433bb1d) · [Release history](https://github.com/Bmak7/AnaShot-Releases/releases)
